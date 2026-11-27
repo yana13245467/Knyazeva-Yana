@@ -1,0 +1,145 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #1f2933;
+    line-height: 1.5;
+}
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #d9dee3;
+}
+.app-header__logo {
+    font-weight: bold;
+    font-size: 20px;
+}
+.app-footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 40px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #d9dee3;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 40px auto;
+}
+
+.login-form h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-form label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"] {
+    padding: 10px;
+    border: 1px solid #d9dee3;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.login-form button {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-form button:hover {
+    background-color: #1d4ed8;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #d9dee3;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    align-self: center;
+}
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 8px;
+}
+.field span:first-child {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+@media (min-width: 600px) {
+    .profile-card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .avatar {
+        align-self: flex-start;
+    }
+    .field {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    .field span:first-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .profile-card {
+        padding: 48px;
+        max-width: 900px;
+    }
+    .avatar {
+        width: 200px;
+        height: 200px;
+    }
+}
