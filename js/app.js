@@ -59,7 +59,7 @@ console.log(getAverageGradeBySemester(grades, 3));
 
 
 function getBestSubject(grades) {
-  let best = grades[0]; // начнём с первого предмета
+  let best = grades[0]; 
 
   for (let i = 1; i < grades.length; i++) {
     if (grades[i].grade > best.grade) {
@@ -71,3 +71,77 @@ function getBestSubject(grades) {
 }
 
 console.log(getBestSubject(grades));
+
+
+
+const loginForm = document.querySelector(".login-form");
+
+if (loginForm) {
+  const message = document.querySelector("#login-message");
+  const loginInput = document.querySelector("#login");
+  const pwdInput = document.querySelector("#pwd");
+
+  loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const login = loginInput.value.trim();
+    const password = pwdInput.value.trim();
+
+    // ДЗ №1: подсветка пустых полей
+    loginInput.classList.toggle("input--error", login === "");
+    pwdInput.classList.toggle("input--error", password === "");
+
+    
+    if (login === "" || password === "") {
+      message.textContent = "Заполните оба поля";
+      message.classList.remove("message--success");
+      message.classList.add("message--error");
+      return;
+    }
+
+   
+    message.textContent = validateLogin(login, password);
+
+  
+    const isSuccess = login === "12345" && password === "123";
+    message.classList.toggle("message--success", isSuccess);
+    message.classList.toggle("message--error", !isSuccess);
+  });
+
+  [loginInput, pwdInput].forEach((input) => {
+    input.addEventListener("input", () => {
+      if (input.value.trim() !== "") {
+        input.classList.remove("input--error");
+      }
+    });
+  });
+}
+
+const tabButtons = document.querySelectorAll(".tab-button");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+if (tabButtons.length > 0) {
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabButtons.forEach((b) => b.classList.remove("is-active"));
+      tabPanels.forEach((p) => p.classList.add("is-hidden"));
+
+      btn.classList.add("is-active");
+
+      const target = document.querySelector(btn.dataset.target);
+      if (target) {
+        target.classList.remove("is-hidden");
+      }
+    });
+  });
+}
+
+const gradesList = document.querySelector("#grades-list");
+
+if (gradesList) {
+  grades.forEach((g) => {
+    const item = document.createElement("li");
+    item.textContent = `${g.subject} — ${g.grade} (${g.semester} семестр)`;
+    gradesList.appendChild(item);
+  });
+}
