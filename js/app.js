@@ -7,7 +7,6 @@
 // вывод оценок из JS-массива в DOM.
 
 
-// Точка входа для JS-логики статического этапа проекта «Личный кабинет студента».
 
 function validateLogin(login, password) {
   if (login === "" || password === "") {
@@ -21,12 +20,12 @@ function validateLogin(login, password) {
   return "Неверный логин или пароль";
 }
 
+
 console.log(validateLogin("", ""));
 console.log(validateLogin("12345", "wrong"));
 console.log(validateLogin("12345", "123"));
 
 
-// Оценки за 1–4 семестры: пары 1–2 и 3–4 относятся к разным учебным годам.
 
 const grades = [
   { subject: "Информатика", semester: 1, grade: 5 },
@@ -65,7 +64,6 @@ function getAverageGradeBySemester(grades, semester) {
 console.log(getAverageGradeBySemester(grades, 3));
 
 
-// Итог за пару семестров одного учебного года (1–2 или 3–4).
 function getYearAverage(grades, semesterA, semesterB) {
   const yearGrades = grades.filter(function (item) {
     return item.semester === semesterA || item.semester === semesterB;
@@ -110,7 +108,6 @@ if (loginForm) {
     const login = loginInput.value.trim();
     const password = pwdInput.value.trim();
 
-    // Подсветка пустых полей (проверка в JS, а не через required).
     loginInput.classList.toggle("input--error", login === "");
     pwdInput.classList.toggle("input--error", password === "");
 
@@ -128,7 +125,6 @@ if (loginForm) {
     message.classList.toggle("message--error", !isSuccess);
   });
 
-  // Снимаем красную рамку, как только в поле появилось значение.
   [loginInput, pwdInput].forEach((input) => {
     input.addEventListener("input", () => {
       if (input.value.trim() !== "") {
@@ -166,3 +162,5 @@ if (gradesList) {
     gradesList.appendChild(item);
   });
 }
+
+ 
